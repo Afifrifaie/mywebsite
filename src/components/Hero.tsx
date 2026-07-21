@@ -12,7 +12,7 @@ export default function Hero() {
 
       <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium tracking-wide text-muted">
         <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-        Available for new opportunities
+        Available for work, full-time or freelance
       </span>
 
       <h1 className="font-display text-5xl font-medium leading-[1.05] tracking-tight text-foreground sm:text-6xl md:text-7xl">
@@ -23,12 +23,12 @@ export default function Hero() {
       </h1>
 
       <p className="mx-auto mt-6 max-w-xl text-balance text-base text-muted sm:text-lg">
-        I care about making useful things that people genuinely love.
+        I build landing pages, websites and web apps.
       </p>
 
       <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
         <Link
-          href="#projects"
+          href="#work"
           className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-transform hover:-translate-y-0.5"
         >
           See my work

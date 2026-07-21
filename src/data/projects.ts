@@ -5,11 +5,23 @@ export type CaseStudyImage = {
   caption?: string;
 };
 
+// Which shelf a project sits on in Featured Builds.
+export type Category = "websites" | "store" | "apps" | "others";
+
+// Before/after comparison shown at the top of a case study.
+export type Compare = {
+  before: CaseStudyImage;
+  after: CaseStudyImage;
+  note?: string; // What changed and why it matters
+};
+
 export type Project = {
   title: string;
   description: string;
   image: string;
   stack: string[];
+  category: Category;
+  status?: "live" | "in-progress";
   liveUrl?: string;
   repoUrl?: string;
 
@@ -26,6 +38,10 @@ export type Project = {
   outcome?: string[];
   highlights?: string[];
   gallery?: CaseStudyImage[];
+  // Play-Store-style horizontal rail of app screens
+  screens?: CaseStudyImage[];
+  // Before/after comparison (stores, redesigns)
+  compare?: Compare;
 };
 
 export const projects: Project[] = [
@@ -35,6 +51,8 @@ export const projects: Project[] = [
       "A coaching website designed to turn Instagram followers into booked clients, with the owner able to edit every word, photo, and price themselves without a developer.",
     image: "/projects/nafiis.png",
     stack: ["Next.js", "React", "TypeScript", "Tailwind", "Sanity"],
+    category: "websites",
+    status: "live",
     liveUrl: "https://sfm-nafiis.vercel.app/",
     slug: "nafiis",
     featured: true,
@@ -88,50 +106,77 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "Math Arcade",
+    title: "Kettlebell Strength for Brothers",
     description:
-      "An app that replaces a teacher's paper stamp chart, so they can find any student's reward stamps in seconds, across every class and year level, instead of flipping through pages.",
-    image: "/projects/math-arcade.png",
-    stack: ["Next.js", "React", "TypeScript", "Tailwind", "Firebase"],
-    liveUrl: "",
-    slug: "math-arcade",
+      "A landing page for an online kettlebell coach, built to book discovery calls. Calm, considered design aimed at busy Muslim men who want to get back in shape.",
+    image: "/projects/kettlebell.webp",
+    stack: ["Next.js", "TypeScript", "Tailwind"],
+    category: "websites",
+    status: "live",
+    liveUrl: "https://kettlebell-landing.vercel.app/",
+  },
+  {
+    title: "Stampede Stompers: Teacher Stamp Store",
+    description:
+      "A rebuilt online store for a teacher-stamp brand, moved off Shopify onto a custom storefront with Stripe, so there's no monthly platform fee to keep it running.",
+    image: "/projects/stampede.webp",
+    stack: ["Next.js", "Sanity", "Stripe", "Tailwind", "Resend"],
+    category: "store",
+    status: "live",
+    liveUrl: "https://stampede-stompers.vercel.app/",
+    slug: "stampede-stompers",
     featured: true,
-    client: "Built for classroom teachers",
+    client: "Stampede Stompers",
     year: "2026",
     role: "Design & full-stack development",
     tagline:
-      "Built for real teachers, turning the paper chore of tracking reward stamps into something you can search in seconds.",
+      "The old store ran on Shopify: a monthly fee whether or not anything sold, on a template that looked like every other store. I rebuilt it as a custom storefront on Stripe that costs almost nothing to keep online in a quiet month.",
     problem:
-      "Teachers give students reward stamps but track them on paper, so it's slow and frustrating to check who's earned what across different classes and year levels. They needed a simple, fast tool that makes finding and updating that information effortless.",
+      "The business sold teacher stamps on Shopify. That meant a monthly platform fee that had to be paid even in quiet months, and a theme that looked like every other Shopify store. For a small brand with school-term seasonality, paying fixed rent on a store that isn't selling is the worst kind of cost.",
     approach: [
-      "Designed the whole app around the one thing teachers do most: quickly finding and updating a student's stamps.",
-      "Made it searchable and filterable by class and year level, so the right student comes up in seconds instead of a page-flip.",
-      "Built it to update instantly and stay fast to load, with secure sign-in for teachers (Firebase).",
+      "Rebuilt the storefront from scratch in Next.js, so the design is the brand's own instead of a recognisable template.",
+      "Moved payments to Stripe, which charges per sale rather than a fixed monthly fee, so the store costs almost nothing to keep online when things are quiet.",
+      "Set the product catalogue up in a simple editor (Sanity), so the owner can add products, change prices, and update copy without touching code.",
+      "Wired up automatic order emails to both the buyer and the owner (Resend), so every sale is confirmed without any manual work.",
+      "Designed it mobile-first, so it works well on the phones most buyers use.",
     ],
     outcome: [
-      "A working app teachers can use every day in place of paper.",
-      "Finding a student now takes seconds, not minutes of searching.",
+      "A custom store that looks like the brand, not a template.",
+      "No fixed monthly platform fee: Stripe charges per sale, so a quiet month costs almost nothing.",
+      "The owner manages products, prices, and copy themselves, and every order confirms itself by email.",
     ],
     highlights: [
-      "Find any student in seconds (search & filter by class and level)",
-      "Updates instantly, with secure teacher sign-in (Firebase)",
-      "Simple enough for any teacher, no tech skills needed",
+      "No monthly platform fee, pay per sale instead (Stripe)",
+      "Custom design that looks like the brand, not a Shopify theme",
+      "Owner edits products, prices, and copy themselves (Sanity)",
+      "Order confirmation emails send automatically (Resend)",
+      "Designed mobile-first for the phones most buyers use",
     ],
-    gallery: [
-      {
-        src: "/projects/math-arcade.png",
-        width: 875,
-        height: 742,
-        caption: "The teacher's dashboard: find and update any student's stamps in seconds.",
+    compare: {
+      before: {
+        src: "/projects/stampede-before.webp",
+        width: 1440,
+        height: 900,
+        caption: "The original Shopify store, on a stock theme.",
       },
-    ],
+      after: {
+        src: "/projects/stampede-after.webp",
+        width: 1440,
+        height: 900,
+        caption: "The custom rebuild, with the brand's own voice and art direction.",
+      },
+      note:
+        "The old store paid a monthly Shopify fee regardless of sales and used a stock theme, right down to the hero overlapping the logo. The rebuild is a custom design on Stripe: it looks like the brand, and the running cost drops to per-sale fees instead of fixed monthly rent.",
+    },
   },
   {
     title: "Trainer Tracking App",
     description:
       "Lets personal trainers log a client's progress once, and the client automatically gets a polished progress report by email, no extra work.",
     image: "/projects/trainer.png",
-    stack: ["React", "TypeScript", "Tailwind", "Lucide", "Resend"],
+    stack: ["React", "TypeScript", "Tailwind", "Supabase", "Resend", "Lucide"],
+    category: "apps",
+    status: "in-progress",
     liveUrl: "",
     slug: "trainer-tracker",
     featured: true,
@@ -166,13 +211,44 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "Asset Health Monitor",
+    title: "Math Arcade",
     description:
-      "A real-time dashboard for tracking the health and status of physical assets, with AWS-powered telemetry.",
-    image: "/projects/asset-health.png",
-    stack: ["React", "TypeScript", "Tailwind", "AWS"],
-    liveUrl: "https://assethealth.netlify.app/",
-    repoUrl: "https://github.com/Afifrifaie",
+      "An app that replaces a teacher's paper stamp chart, so they can find any student's reward stamps in seconds, across every class and year level, instead of flipping through pages.",
+    image: "/projects/math-arcade.png",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind", "Firebase"],
+    category: "others",
+    liveUrl: "",
+    slug: "math-arcade",
+    featured: true,
+    client: "Built for classroom teachers",
+    year: "2026",
+    role: "Design & full-stack development",
+    tagline:
+      "Built for real teachers, turning the paper chore of tracking reward stamps into something you can search in seconds.",
+    problem:
+      "Teachers give students reward stamps but track them on paper, so it's slow and frustrating to check who's earned what across different classes and year levels. They needed a simple, fast tool that makes finding and updating that information effortless.",
+    approach: [
+      "Designed the whole app around the one thing teachers do most: quickly finding and updating a student's stamps.",
+      "Made it searchable and filterable by class and year level, so the right student comes up in seconds instead of a page-flip.",
+      "Built it to update instantly and stay fast to load, with secure sign-in for teachers (Firebase).",
+    ],
+    outcome: [
+      "A working app teachers can use every day in place of paper.",
+      "Finding a student now takes seconds, not minutes of searching.",
+    ],
+    highlights: [
+      "Find any student in seconds (search & filter by class and level)",
+      "Updates instantly, with secure teacher sign-in (Firebase)",
+      "Simple enough for any teacher, no tech skills needed",
+    ],
+    gallery: [
+      {
+        src: "/projects/math-arcade.png",
+        width: 875,
+        height: 742,
+        caption: "The teacher's dashboard: find and update any student's stamps in seconds.",
+      },
+    ],
   },
   {
     title: "Tenzies",
@@ -180,8 +256,9 @@ export const projects: Project[] = [
       "A fast-paced dice game where you lock in matching numbers to win, built as a React state-management exercise.",
     image: "/projects/tenzies.png",
     stack: ["HTML", "CSS", "React"],
+    category: "others",
     liveUrl: "https://tenzies-afif.netlify.app/",
-    repoUrl: "https://github.com/Afifrifaie",
+    repoUrl: "https://github.com/Afifrifaie/tenzies",
   },
   {
     title: "Hangman",
@@ -189,17 +266,18 @@ export const projects: Project[] = [
       "A word-guessing game with a programming-language twist: guess letters before the language goes extinct.",
     image: "/projects/hangman.png",
     stack: ["HTML", "CSS", "React"],
+    category: "others",
     liveUrl: "https://hangman-afif.netlify.app/",
-    repoUrl: "https://github.com/Afifrifaie",
+    repoUrl: "https://github.com/Afifrifaie/hangman",
   },
   {
-    title: "E-Commerce Store",
+    title: "Asset Health Monitor",
     description:
-      "A shopping experience with cart, product browsing, and checkout flow, powered by the DummyJSON API.",
-    image: "/projects/ecommerce.png",
-    stack: ["HTML", "CSS", "React"],
-    liveUrl: "https://leshop-afif.netlify.app/",
-    repoUrl: "https://github.com/Afifrifaie",
+      "A real-time dashboard for tracking the health and status of physical assets, with AWS-powered telemetry.",
+    image: "/projects/asset-health.png",
+    stack: ["React", "TypeScript", "Tailwind", "AWS"],
+    category: "others",
+    liveUrl: "https://assethealth.netlify.app/",
   },
 ];
 
@@ -209,4 +287,8 @@ export function getProject(slug: string): Project | undefined {
 
 export function getCaseStudies(): Project[] {
   return projects.filter((p) => p.slug);
+}
+
+export function getByCategory(category: Category): Project[] {
+  return projects.filter((p) => p.category === category);
 }

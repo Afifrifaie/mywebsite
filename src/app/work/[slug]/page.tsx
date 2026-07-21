@@ -11,6 +11,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { GithubIcon } from "@/components/icons";
+import BeforeAfter from "@/components/BeforeAfter";
+import ScreensRail from "@/components/ScreensRail";
 import { getProject, getCaseStudies } from "@/data/projects";
 
 export function generateStaticParams() {
@@ -55,7 +57,7 @@ export default async function CaseStudyPage({
       <header className="sticky top-4 z-50 mx-auto w-full max-w-3xl px-4">
         <nav className="flex items-center justify-between rounded-full border border-border bg-surface/80 px-5 py-2.5 shadow-[0_4px_24px_-12px_rgba(0,0,0,0.1)] backdrop-blur-md">
           <Link
-            href="/#projects"
+            href="/#work"
             className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-muted transition-colors hover:bg-accent-50 hover:text-accent"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -138,6 +140,9 @@ export default async function CaseStudyPage({
           </div>
         </div>
 
+        {/* Before / after comparison */}
+        {project.compare && <BeforeAfter compare={project.compare} />}
+
         {/* Lead image */}
         {project.gallery && project.gallery[0] && (
           <figure className="mt-12 overflow-hidden rounded-2xl border border-border bg-surface-2">
@@ -156,6 +161,11 @@ export default async function CaseStudyPage({
               </figcaption>
             )}
           </figure>
+        )}
+
+        {/* App screens rail */}
+        {project.screens && project.screens.length > 0 && (
+          <ScreensRail screens={project.screens} />
         )}
 
         {/* Highlights */}
@@ -251,7 +261,7 @@ export default async function CaseStudyPage({
           </h2>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link
-              href="/#projects"
+              href="/#work"
               className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-transform hover:-translate-y-0.5"
             >
               <ArrowLeft className="h-4 w-4" />
