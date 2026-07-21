@@ -58,11 +58,34 @@ export default function ShowcaseCard({ project }: Props) {
   const outcome = project.outcome?.[0];
   const hasLive = Boolean(project.liveUrl);
 
+  // Whole-card link: a case study takes precedence and opens internally;
+  // otherwise fall back to the live site. Interactive bits (the screens rail,
+  // the "Visit live site" button) sit above this overlay so they keep working.
+  const caseHref = project.slug ? `/work/${project.slug}` : null;
+  const cardHref = caseHref ?? project.liveUrl ?? null;
+
   return (
     <article
       onMouseMove={handleMouseMove}
       className="glow-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface"
     >
+      {cardHref &&
+        (caseHref ? (
+          <Link
+            href={cardHref}
+            aria-label={`Read the ${project.title} case study`}
+            className="absolute inset-0 z-10"
+          />
+        ) : (
+          <a
+            href={cardHref}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Open ${project.title}`}
+            className="absolute inset-0 z-10"
+          />
+        ))}
+
       {project.compare ? (
         <div className="grid grid-cols-2 border-b border-border">
           <CompareTile
@@ -74,7 +97,7 @@ export default function ShowcaseCard({ project }: Props) {
           <CompareTile image={project.compare.after} label="After" tone="after" />
         </div>
       ) : project.screens && project.screens.length > 0 ? (
-        <div className="no-scrollbar flex gap-3 overflow-x-auto border-b border-border bg-surface-2 p-4">
+        <div className="no-scrollbar relative z-20 flex gap-3 overflow-x-auto border-b border-border bg-surface-2 p-4">
           {project.screens.map((shot) => (
             <div
               key={shot.src}
@@ -145,7 +168,7 @@ export default function ShowcaseCard({ project }: Props) {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 pt-2">
+        <div className="relative z-20 flex flex-wrap items-center gap-2 pt-2">
           {project.slug && (
             <Link
               href={`/work/${project.slug}`}
