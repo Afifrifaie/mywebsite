@@ -48,6 +48,9 @@ yarn-error.log*
 # private job-application drafts (resume, cover letter, outreach)
 /application-materials
 
+# private working notes (this repo is public)
+/TODO.md
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

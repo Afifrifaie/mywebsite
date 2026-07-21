@@ -5,22 +5,7 @@ import Image from "next/image";
 import { ExternalLink, ArrowRight } from "lucide-react";
 import { GithubIcon } from "./icons";
 import type { Project } from "@/data/projects";
-
-const STACK_COLORS: Record<string, string> = {
-  HTML: "#e34c26",
-  CSS: "#264de4",
-  React: "#61dafb",
-  "Next.js": "#0a0a0a",
-  TypeScript: "#3178c6",
-  JavaScript: "#f7df1e",
-  Tailwind: "#38bdf8",
-  Supabase: "#3ecf8e",
-  Sanity: "#f03e2f",
-  Firebase: "#ffca28",
-  Lucide: "#118ab2",
-  Resend: "#000000",
-  AWS: "#ff9900",
-};
+import { STACK_COLORS, STACK_FALLBACK } from "@/data/stackColors";
 
 type Props = {
   project: Project;
@@ -127,7 +112,7 @@ export default function ProjectCard({ project, variant = "fluid" }: Props) {
             >
               <span
                 className="h-2 w-2 rounded-full"
-                style={{ backgroundColor: STACK_COLORS[tech] || "#118ab2" }}
+                style={{ backgroundColor: STACK_COLORS[tech] || STACK_FALLBACK }}
               />
               {tech}
             </span>

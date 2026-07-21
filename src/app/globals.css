@@ -34,7 +34,6 @@
   --color-warm-5: var(--warm-5);
   --font-sans: var(--font-inter);
   --font-display: var(--font-dmserif);
-  --font-mono: var(--font-geist-mono);
 }
 
 html {
@@ -52,24 +51,6 @@ body {
 ::selection {
   background: var(--accent);
   color: #fff;
-}
-
-/* Infinite marquee for projects */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  animation: marquee 50s linear infinite;
-}
-
-.marquee-pause:hover .animate-marquee {
-  animation-play-state: paused;
 }
 
 /* Blinking cursor for typing effect */
@@ -137,4 +118,16 @@ body {
 
 .fade-up {
   animation: fadeUp 0.7s ease-out both;
+}
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
