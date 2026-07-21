@@ -45,7 +45,7 @@ const categories: Category[] = [
     description: "Building intelligent, useful experiences.",
     icon: Bot,
     hoverBg: "var(--warm-5)",
-    skills: [{ name: "Claude" }],
+    skills: [{ name: "Claude" }, { name: "Gemini" }, { name: "Veo" }],
   },
   {
     title: "Design & Tooling",

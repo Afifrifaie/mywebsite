@@ -8,6 +8,41 @@ import { STACK_COLORS, STACK_FALLBACK } from "@/data/stackColors";
 
 type Props = { project: Project };
 
+function CompareTile({
+  image,
+  label,
+  tone,
+  className = "",
+}: {
+  image: { src: string; width: number; height: number; caption?: string };
+  label: string;
+  tone: "before" | "after";
+  className?: string;
+}) {
+  return (
+    <div
+      className={`relative aspect-[4/3] overflow-hidden bg-surface-2 ${className}`}
+    >
+      <Image
+        src={image.src}
+        alt={image.caption ?? label}
+        fill
+        sizes="(max-width: 1024px) 50vw, 280px"
+        className="object-cover object-left-top"
+      />
+      <span
+        className={`absolute left-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
+          tone === "before"
+            ? "bg-[#f0ded9] text-[#96432f]"
+            : "bg-accent-50 text-accent"
+        }`}
+      >
+        {label}
+      </span>
+    </div>
+  );
+}
+
 const STATUS_LABEL: Record<NonNullable<Project["status"]>, string> = {
   live: "Live",
   "in-progress": "In progress",
@@ -28,15 +63,44 @@ export default function ShowcaseCard({ project }: Props) {
       onMouseMove={handleMouseMove}
       className="glow-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface"
     >
-      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-surface-2">
-        <Image
-          src={project.image}
-          alt={project.title}
-          fill
-          sizes="(max-width: 1024px) 100vw, 560px"
-          className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.03]"
-        />
-      </div>
+      {project.compare ? (
+        <div className="grid grid-cols-2 border-b border-border">
+          <CompareTile
+            image={project.compare.before}
+            label="Before"
+            tone="before"
+            className="border-r border-border"
+          />
+          <CompareTile image={project.compare.after} label="After" tone="after" />
+        </div>
+      ) : project.screens && project.screens.length > 0 ? (
+        <div className="no-scrollbar flex gap-3 overflow-x-auto border-b border-border bg-surface-2 p-4">
+          {project.screens.map((shot) => (
+            <div
+              key={shot.src}
+              className="relative h-52 w-[100px] shrink-0 overflow-hidden rounded-xl border border-border bg-surface"
+            >
+              <Image
+                src={shot.src}
+                alt={shot.caption ?? project.title}
+                fill
+                sizes="100px"
+                className="object-cover object-top"
+              />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-surface-2">
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            sizes="(max-width: 1024px) 100vw, 560px"
+            className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        </div>
+      )}
 
       <div className="flex flex-1 flex-col gap-3 p-6">
         <div className="flex items-start justify-between gap-3">

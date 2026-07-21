@@ -110,7 +110,7 @@ export const projects: Project[] = [
     description:
       "A landing page for an online kettlebell coach, built to book discovery calls. Calm, considered design aimed at busy Muslim men who want to get back in shape.",
     image: "/projects/kettlebell.webp",
-    stack: ["Next.js", "TypeScript", "Tailwind"],
+    stack: ["Next.js", "TypeScript", "Tailwind", "Veo"],
     category: "websites",
     status: "live",
     liveUrl: "https://kettlebell-landing.vercel.app/",
@@ -172,9 +172,9 @@ export const projects: Project[] = [
   {
     title: "Trainer Tracking App",
     description:
-      "Lets personal trainers log a client's progress once, and the client automatically gets a polished progress report by email, no extra work.",
-    image: "/projects/trainer.png",
-    stack: ["React", "TypeScript", "Tailwind", "Supabase", "Resend", "Lucide"],
+      "A coaching app where trainees follow their program, log workouts, and snap a meal to get an AI calorie estimate, while the coach keeps track and gives feedback.",
+    image: "/projects/trainer-screens/01-today.webp",
+    stack: ["React", "TypeScript", "Tailwind", "Supabase", "Gemini", "Resend", "Lucide"],
     category: "apps",
     status: "in-progress",
     liveUrl: "",
@@ -197,16 +197,41 @@ export const projects: Project[] = [
       "Turns an inconsistent, easily-forgotten task into a reliable client touchpoint.",
     ],
     highlights: [
+      "Snap a meal and AI estimates the calories",
       "Clients get progress reports by email automatically",
-      "Log a client's progress in a few taps",
+      "Trainees follow their program and log every set",
       "Simple, fast, and easy to use on any device",
     ],
-    gallery: [
+    screens: [
       {
-        src: "/projects/trainer.png",
-        width: 1920,
-        height: 1107,
-        caption: "Where the trainer logs a client's progress, then the email report sends itself.",
+        src: "/projects/trainer-screens/01-today.webp",
+        width: 540,
+        height: 1169,
+        caption: "The trainee's home: today's session, meals, and journal in one place.",
+      },
+      {
+        src: "/projects/trainer-screens/02-log-meal.webp",
+        width: 540,
+        height: 1169,
+        caption: "Snap a meal and let AI estimate the calories.",
+      },
+      {
+        src: "/projects/trainer-screens/03-journal.webp",
+        width: 540,
+        height: 1169,
+        caption: "Every meal logged, with the coach's feedback.",
+      },
+      {
+        src: "/projects/trainer-screens/04-workout.webp",
+        width: 540,
+        height: 1169,
+        caption: "Log each set as you train.",
+      },
+      {
+        src: "/projects/trainer-screens/05-program.webp",
+        width: 540,
+        height: 1169,
+        caption: "The full multi-week plan, laid out.",
       },
     ],
   },

@@ -15,6 +15,8 @@ export const STACK_COLORS: Record<string, string> = {
   Lucide: "#118ab2",
   Resend: "#000000",
   AWS: "#ff9900",
+  Gemini: "#8e7bef",
+  Veo: "#ff6b57",
 };
 
 export const STACK_FALLBACK = "#118ab2";
