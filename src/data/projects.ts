@@ -184,23 +184,26 @@ export const projects: Project[] = [
     year: "2026",
     role: "Design & full-stack development",
     tagline:
-      "Keeps trainers and clients connected: log progress once, and the client gets an automatic report by email.",
+      "A two-sided coaching app: trainees follow their plan and log workouts and meals with AI calorie estimates, while the coach tracks progress and gives feedback.",
     problem:
-      "Personal trainers keep client progress in scattered notes and rarely send clients a consistent update. The app needed to make logging progress quick and turn it into automatic, professional updates that keep clients engaged.",
+      "Coaching a client between sessions gets messy. Progress lives in scattered notes, food tracking is a chore that gets dropped, and clients rarely get steady feedback. The app needed to make daily logging effortless for the trainee and give the coach a clear, current picture without extra admin.",
     approach: [
-      "Designed a quick logging flow so a trainer can record a client's progress in a few taps.",
-      "Set it up to email each client a clean progress report automatically, so updates happen without the trainer lifting a finger.",
-      "Kept the app simple, fast, and easy to use on any device.",
+      "Built the trainee side around the day: today's session from their program, set-by-set workout logging, and a one-tap meal log.",
+      "Added AI calorie estimates, so the trainee snaps a meal, the app reads the photo and suggests the calories with a confidence level, and they accept or edit before saving.",
+      "Gave the coach a program to assign and a view of what each client actually did, with feedback on their meals and workouts.",
+      "Set up automatic email updates so a finished session reaches the client without the coach lifting a finger.",
+      "Kept everything fast and mobile-first, since trainees log on their phones through the day.",
     ],
     outcome: [
-      "Trainers log once and clients get a professional progress report automatically.",
-      "Turns an inconsistent, easily-forgotten task into a reliable client touchpoint.",
+      "Trainees log workouts and meals in seconds, with AI taking the friction out of calorie tracking.",
+      "Coaches see current progress and give feedback in context, without chasing updates.",
+      "Automatic emails keep clients in the loop and make the coaching feel consistent.",
     ],
     highlights: [
       "Snap a meal and AI estimates the calories",
-      "Clients get progress reports by email automatically",
-      "Trainees follow their program and log every set",
-      "Simple, fast, and easy to use on any device",
+      "Follow your program and log every set",
+      "Coach feedback on your meals and workouts",
+      "An automatic email update after each session",
     ],
     screens: [
       {
