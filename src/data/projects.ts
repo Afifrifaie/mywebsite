@@ -46,6 +46,91 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "SimplyFit Muslims: Website Rebuild",
+    description:
+      "A full redesign of a Muslim fitness coaching brand's website, moving it off a Kajabi template onto a custom site where the owner can edit the words and courses himself.",
+    image: "/projects/simplyfit/cover.webp",
+    stack: ["Next.js", "React", "TypeScript", "Sanity", "Netlify"],
+    category: "websites",
+    status: "in-progress",
+    slug: "simplyfit-muslims",
+    featured: true,
+    client: "SimplyFit Muslims",
+    year: "2026",
+    role: "Design & full-stack development",
+    tagline:
+      "A coaching brand with a clear message, on a template that didn't show it. I redesigned the site page by page and rebuilt it as a custom site the owner can edit himself.",
+    problem:
+      "SimplyFit Muslims coaches busy Muslims to lose weight in a way that fits their faith. Their website ran on Kajabi: a stock template with long pages of plain text, so the site looked like many others and the brand did not stand out.",
+    approach: [
+      "Started with mockups and agreed the look before writing any code: navy, orange and warm cream, with bold headlines.",
+      "Rebuilt the site one page at a time: home, about, programs, contact, free guides, a quiz, and the free courses.",
+      "Gave the free masterclass and 7-day challenge their own one-screen sign-up pages, and a course player with progress and a journal.",
+      "Added a simple editor (Sanity), so the owner can change words, lessons and videos without a developer.",
+      "Designed every page for phones and computers together, and checked it on both sizes.",
+    ],
+    outcome: [
+      "A custom site with one clear path: start free, then choose a program.",
+      "The owner can edit the page words and courses himself.",
+      "Still in progress: the new site is finished page by page and is not public yet.",
+    ],
+    highlights: [
+      "Full redesign, from mockups to working site",
+      "Course player with lessons, progress and a journal",
+      "A short quiz and a chooser that point visitors to the right start",
+      "Owner edits words and courses himself (Sanity)",
+    ],
+    compare: {
+      before: {
+        src: "/projects/simplyfit/before.webp",
+        width: 1280,
+        height: 800,
+        caption: "The original site, on a Kajabi template.",
+      },
+      after: {
+        src: "/projects/simplyfit/after.webp",
+        width: 1440,
+        height: 900,
+        caption: "The custom redesign.",
+      },
+      note:
+        "The old homepage opened with a question and one button. The new one says what the coaching does, shows the free 7-day challenge right away, and gives visitors two clear next steps.",
+    },
+    gallery: [
+      {
+        src: "/projects/simplyfit/cover.webp",
+        width: 1600,
+        height: 1000,
+        caption: "The new homepage, on a computer and a phone.",
+      },
+      {
+        src: "/projects/simplyfit/challenge-lessons.webp",
+        width: 1440,
+        height: 900,
+        caption: "The 7-day challenge: lessons, progress and a daily journal in one place.",
+      },
+      {
+        src: "/projects/simplyfit/about.webp",
+        width: 1440,
+        height: 900,
+        caption: "The About page, telling the founders' story.",
+      },
+      {
+        src: "/projects/simplyfit/quiz.webp",
+        width: 1440,
+        height: 900,
+        caption: "A two-minute quiz that shows visitors where to start.",
+      },
+    ],
+    screens: [
+      { src: "/projects/simplyfit/phone-1-home.webp", width: 540, height: 1169, caption: "The homepage." },
+      { src: "/projects/simplyfit/phone-2-about.webp", width: 540, height: 1169, caption: "The story behind the brand." },
+      { src: "/projects/simplyfit/phone-3-challenge-signup.webp", width: 540, height: 1169, caption: "Joining the free challenge, all on one screen." },
+      { src: "/projects/simplyfit/phone-4-challenge-lessons.webp", width: 540, height: 1169, caption: "Watching a lesson." },
+      { src: "/projects/simplyfit/phone-5-quiz.webp", width: 540, height: 1169, caption: "The two-minute quiz." },
+    ],
+  },
+  {
     title: "Nafiis Syukri: Strength & Mobility Coaching",
     description:
       "A coaching website designed to turn Instagram followers into booked clients, with the owner able to edit every word, photo, and price themselves without a developer.",
